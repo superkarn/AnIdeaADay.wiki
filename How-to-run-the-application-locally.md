@@ -4,10 +4,15 @@ Run the following command to set environment variable ASPNETCORE_ENVIRONMENT to 
 PM> $Env:ASPNETCORE_ENVIRONMENT = "Development"
 ```
 
-## Set up databases
-### A3D
+## Set up database
+### Create the database
+1. Create a database with the name `aiad`
+1. Create a user `aiad_app` with password `Password1`
+1. Grant the user read/write access to the database
+
+### Run EF Migration to create and seed the database
 ```Powershell
-PS> cd <path-to-AIAD.Library.Data>
-PS> dotnet ef migrations add InitialCreate --startup-project "../AIAD.Web" --context "ApplicationDbContext" --output-dir "Data/Migrations"
-PS> dotnet ef database update --startup-project "../AIAD.Web" --context "ApplicationDbContext"
+PS> cd src\AIAD.Library.Data\
+PS> dotnet ef migrations add InitialCreate --startup-project "../AIAD.Api" --context "ApplicationDbContext" --output-dir "Data/Migrations"
+PS> dotnet ef database update --startup-project "../AIAD.Api" --context "ApplicationDbContext"
 ```
