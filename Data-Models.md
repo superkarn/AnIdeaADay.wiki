@@ -1,6 +1,7 @@
-✔
-
 # Application Tables
+- `PK`: Primary Key
+- `FK`: Foreign Key
+- `(U1)`: Unique Composite Key, Group 1
   
 ## ApplicationUser             
 | Property          | Key   | Required | Unique | Values             | Default |
@@ -17,6 +18,7 @@
 |-------------------|-------|----------|--------|--------------------|---------|
 | CommentId         | PK    | x️        | x️      | int                |         |
 | IdeaId            | PK/FK | x️        |        | Idea.Id            |         |
+| CreatorId         | FK    | x️        | x️      | ApplicationUser.Id |         |
 | Content           |       | x️        |        | string             |         |
 | CreatedDate       |       |          |        | datetime           | UTC-now |
 | LastModifiedDate  |       |          |        | datetime           | UTC-now |
@@ -26,8 +28,8 @@
 | Property          | Key   | Required | Unique | Values             | Default |
 |-------------------|-------|----------|--------|--------------------|---------|
 | Id                | PK    | x️        | x️      | int                |         |
-| CreatorId         | FK    | x️        | x️ (A)  | ApplicationUser.Id |         |
-| Name              |       | x️        | x️ (A)  | string             |         |
+| CreatorId         | FK    | x️        | x️ (U1) | ApplicationUser.Id |         |
+| Name              |       | x️        | x️ (U1) | string             |         |
 | IsActive          |       | x️        |        | bool               | true    |
 | PrivacyId         | FK    | x️        |        | IdeaPrivacy.Id     | 1       |
 | Problem           |       |          |        | string             |         |
