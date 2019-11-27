@@ -1,3 +1,8 @@
+- [Set environment to Development](#Set-environment-to-Development)
+- [Set up database](#Set-up-database)
+- [Set up Auth0](#Set-up-Auth0)
+- [](#)
+
 ## Set environment to Development
 Run the following command to set environment variable ASPNETCORE_ENVIRONMENT to "Development".  
 ```Powershell
@@ -22,3 +27,30 @@ PS> cd src\AIAD.Library.Data\
 PS> dotnet ef migrations add InitialCreate --startup-project "../AIAD.Api" --context "ApplicationDbContext" --output-dir "Data/Migrations"
 PS> dotnet ef database update --startup-project "../AIAD.Api" --context "ApplicationDbContext"
 ```
+
+## Set up Auth0
+- Create an account at [Auth0](https://auth0.com/)
+- Create a new Application
+- Create a new API
+    - Add the following permissions
+        - `add:ideas`
+        - `delete:ideas`
+        - `read:ideas`
+        - `update:ideas`
+        - `add:comments`
+        - `delete:comments`
+        - `read:comments`
+        - `update:comments`
+        - `read:lookUpValues`
+    - Give the Application access to the API, including all permissions
+- Update the following config/settings in the code
+
+|Location |Key |Value |
+|---------|----|------|
+|appsettings.json| `Auth0.Domain` | Auth0 Application's `Domain`|
+|appsettings.json| `Auth0.ApiIdentifier` | Auth0 API's `Identifier`|
+|Postman| `auth0.apiIdentifier` | Auth0 API's `Identifier`|
+|Postman| `auth0.domain` | Auth0 Application's `Domain`|
+|Postman| `auth0.clientId` | Auth0 Application's `Client ID`|
+|Postman| `auth0.clientSecret` | Auth0 Application's `Client Secret`|
+
