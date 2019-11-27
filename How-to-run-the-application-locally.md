@@ -11,6 +11,12 @@ PM> $Env:ASPNETCORE_ENVIRONMENT = "Development"
 1. Grant the user read/write access to the database
 
 ### Run EF Migration to create and seed the database
+If you have `dotnet-ef` installed, skip this step.
+```Powershell
+PS> dotnet tool install --global dotnet-ef --version 3.0.0
+```
+
+Run the following:
 ```Powershell
 PS> cd src\AIAD.Library.Data\
 PS> dotnet ef migrations add InitialCreate --startup-project "../AIAD.Api" --context "ApplicationDbContext" --output-dir "Data/Migrations"
