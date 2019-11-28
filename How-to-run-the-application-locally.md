@@ -1,5 +1,6 @@
 - [Set environment to Development](#Set-environment-to-Development)
 - [Set up database](#Set-up-database)
+- [Set up AWS Cognito](#Set-up-AWS-Cognito)
 - [Set up Auth0](#Set-up-Auth0)
 - [](#)
 
@@ -27,6 +28,21 @@ PS> cd src\AIAD.Library.Data\
 PS> dotnet ef migrations add InitialCreate --startup-project "../AIAD.Api" --context "ApplicationDbContext" --output-dir "Data/Migrations"
 PS> dotnet ef database update --startup-project "../AIAD.Api" --context "ApplicationDbContext"
 ```
+
+## Set up AWS Cognito
+- Create an AWS account
+- Go to Cognito console page
+- Create a user pool
+- Create a new App client (for testing)
+- Under "App integration" -> "Resource servers"
+    - Add the following scopes
+        - `ideas:read`
+        - `ideas:write`
+        - `comments:read`
+        - `comments:write`
+        - `lookUpValues:read`
+
+For more info, see [here](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-app-integration.html)
 
 ## Set up Auth0
 - Create an account at [Auth0](https://auth0.com/)
